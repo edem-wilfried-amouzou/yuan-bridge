@@ -215,7 +215,13 @@ def main(argv: Optional[List[str]] = None) -> int:
         return do_once()
     if args.status:
         return do_status()
-    parser.print_help()
+    # Sans option (double-clic sur l'AppImage, lancement depuis le menu) :
+    # première utilisation -> configuration ; ensuite -> état.
+    cfg = Config.load()
+    if not cfg or not cfg.is_complete():
+        return do_setup(args)
+    do_status()
+    print("\nOptions : yuan-bridge --help")
     return 0
 
 
