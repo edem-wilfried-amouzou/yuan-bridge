@@ -1,0 +1,11 @@
+[Unit]
+Description=SiYuan Obsidian Bridge - synchronisation d'un dossier local vers SiYuan
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/siyuan-bridge --run
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

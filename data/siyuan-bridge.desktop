@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=SiYuan Obsidian Bridge
+Comment=Ouvrir et synchroniser un dossier local comme carnet SiYuan
+Exec=/usr/bin/siyuan-bridge --setup
+Icon=folder-sync
+Terminal=false
+Type=Application
+Categories=Utility;Office;

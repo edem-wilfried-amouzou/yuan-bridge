@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "siyuan-obsidian-bridge"
+version = "1.1.0"
+description = "Lie n'importe quel dossier local à un carnet SiYuan et le synchronise en temps réel (Linux)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.8"
+dependencies = ["watchdog>=2.1"]
+
+[project.scripts]
+siyuan-bridge = "siyuan_bridge.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

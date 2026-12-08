@@ -1,0 +1,17 @@
+# Maintainer: Edem Wilfried AMOUZOU
+pkgname=siyuan-obsidian-bridge
+pkgver=1.1.0
+pkgrel=1
+pkgdesc="Lie un dossier local à un carnet SiYuan et le synchronise en temps réel"
+arch=('any')
+url="https://github.com/edem-wilfried-amouzou/yuan-bridge"
+license=('MIT')
+depends=('python' 'python-watchdog' 'zenity')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+package() {
+  cd "$srcdir/yuan-bridge-$pkgver"
+  sh packaging/stage.sh "$pkgdir"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
