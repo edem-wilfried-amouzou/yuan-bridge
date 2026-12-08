@@ -55,7 +55,7 @@ Le jeton est stocké dans `~/.config/yuan-bridge/config.json` (permissions `600`
 ```
 make test        # tests (faux serveur SiYuan + inotify réel)
 make deb         # dist/*.deb   (dpkg-deb)
-make rpm         # dist/*.rpm   (fpm)
+make rpm         # dist/*.rpm   (rpmbuild)
 make appimage    # dist/*.AppImage (appimagetool, python3 et zenity du système)
 ```
 

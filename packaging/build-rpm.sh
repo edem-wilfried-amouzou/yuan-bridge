@@ -1,12 +1,12 @@
 #!/bin/sh
-# Construit dist/yuan-bridge-<version>.noarch.rpm avec fpm (gem install fpm ; rpm requis).
+# Construit dist/yuan-bridge-<version>-1.noarch.rpm avec rpmbuild (paquet « rpm » sous Debian/Ubuntu,
+# « rpm-build » sous Fedora). Aucune dépendance Ruby/fpm.
 set -eu
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-VERSION=${VERSION:-1.1.0}
 sh "$ROOT/packaging/stage.sh" "$ROOT/pkg_root"
-mkdir -p "$ROOT/dist"
-cd "$ROOT/dist"
-fpm -s dir -t rpm -n yuan-bridge -v "$VERSION" --architecture noarch \
-    --license MIT --url https://github.com/edem-wilfried-amouzou/yuan-bridge \
-    --description "Passerelle de synchronisation locale entre un dossier Linux et SiYuan" \
-    -d python3 -d python3-watchdog -d zenity -C "$ROOT/pkg_root" .
+mkdir -p "$ROOT/dist" "$ROOT/build/rpm"
+rpmbuild -bb "$ROOT/packaging/yuan-bridge.spec" \
+    --define "_topdir $ROOT/build/rpm" \
+    --define "pkgroot $ROOT/pkg_root" \
+    --define "_rpmdir $ROOT/dist"
+mv "$ROOT"/dist/noarch/*.rpm "$ROOT/dist/" && rmdir "$ROOT/dist/noarch"
