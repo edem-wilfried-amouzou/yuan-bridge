@@ -1,5 +1,5 @@
 # Maintainer: Edem Wilfried AMOUZOU
-pkgname=siyuan-obsidian-bridge
+pkgname=yuan-bridge
 pkgver=1.1.0
 pkgrel=1
 pkgdesc="Lie un dossier local à un carnet SiYuan et le synchronise en temps réel"

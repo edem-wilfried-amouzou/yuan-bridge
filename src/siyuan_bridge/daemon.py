@@ -66,7 +66,7 @@ def run(cfg: Config, stop: Optional[threading.Event] = None, *,
                     log.info("SiYuan fermé, retour en veille")
                 online = False
             except SiYuanAuthError:
-                log.error("Jeton API refusé : relancez « siyuan-bridge --setup »")
+                log.error("Jeton API refusé : relancez « yuan-bridge --setup »")
                 online = False
             except Exception:
                 log.exception("Erreur inattendue")

@@ -3,7 +3,7 @@ Description=SiYuan Obsidian Bridge - synchronisation d'un dossier local vers SiY
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/siyuan-bridge --run
+ExecStart=/usr/bin/yuan-bridge --run
 Restart=on-failure
 RestartSec=10
 

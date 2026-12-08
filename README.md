@@ -13,7 +13,7 @@ SiYuan stocke ses notes dans une base interne et ignore les fichiers copiés à 
   - `.txt` : contenu importé dans un bloc de texte.
   - tout le reste (PDF, images, archives…) : téléversé via `/api/asset/upload`, avec une note qui le référence (`cours.pdf`).
 - **Temps réel** : ajout, modification, déplacement et suppression sont répercutés (délai de stabilisation d'1 s pour les copies en cours).
-- **Anti-doublons** : `~/.config/siyuan-bridge/state.json` mémorise l'empreinte MD5 (et taille/date) de chaque fichier ; rien n'est renvoyé s'il n'a pas changé.
+- **Anti-doublons** : `~/.config/yuan-bridge/state.json` mémorise l'empreinte MD5 (et taille/date) de chaque fichier ; rien n'est renvoyé s'il n'a pas changé.
 - **Service systemd utilisateur** : démarrage automatique à l'ouverture de session.
 
 Fichiers ignorés : cachés (`.git`, `.obsidian`…), temporaires (`.tmp`, `.part`, `.crdownload`, `.swp`, `~`), `node_modules`.
@@ -22,10 +22,10 @@ Fichiers ignorés : cachés (`.git`, `.obsidian`…), temporaires (`.tmp`, `.par
 
 | Distribution | Commande |
 | --- | --- |
-| Arch / Manjaro / EndeavourOS | `makepkg -si` dans `packaging/arch/` (ou AUR : `yay -S siyuan-obsidian-bridge`) |
-| Debian / Ubuntu / Mint | `sudo apt install ./siyuan-obsidian-bridge_1.1.0_all.deb` |
-| Fedora / RHEL / openSUSE | `sudo dnf install ./siyuan-obsidian-bridge-1.1.0.noarch.rpm` |
-| Toutes distributions | `chmod +x SiYuan-Bridge-x86_64.AppImage && ./SiYuan-Bridge-x86_64.AppImage` |
+| Arch / Manjaro / EndeavourOS | `makepkg -si` dans `packaging/arch/` (ou AUR : `yay -S yuan-bridge`) |
+| Debian / Ubuntu / Mint | `sudo apt install ./yuan-bridge_1.1.0_all.deb` |
+| Fedora / RHEL / openSUSE | `sudo dnf install ./yuan-bridge-1.1.0.noarch.rpm` |
+| Toutes distributions | `chmod +x Yuan-Bridge-x86_64.AppImage && ./Yuan-Bridge-x86_64.AppImage` |
 | Depuis les sources | `pip install .` |
 
 Dépendances : `python3` (≥ 3.8), `python3-watchdog`, `zenity`.
@@ -33,22 +33,22 @@ Dépendances : `python3` (≥ 3.8), `python3-watchdog`, `zenity`.
 ## Utilisation
 
 1. Lancez SiYuan et copiez le jeton API (Paramètres > À propos).
-2. Ouvrez « SiYuan Obsidian Bridge » depuis le menu des applications (ou `siyuan-bridge --setup`).
+2. Ouvrez « SiYuan Obsidian Bridge » depuis le menu des applications (ou `yuan-bridge --setup`).
 3. Saisissez le jeton, choisissez le dossier et le carnet.
 4. L'import démarre et la surveillance continue en arrière-plan.
 
 En ligne de commande :
 
 ```
-siyuan-bridge --setup                  # configuration graphique
-siyuan-bridge --setup --token T --folder ~/Cours --notebook Cours   # sans interface
-siyuan-bridge --once                   # synchroniser une fois
-siyuan-bridge --run                    # service au premier plan
-siyuan-bridge --status                 # état
-journalctl --user -u siyuan-bridge -f  # journaux du service
+yuan-bridge --setup                  # configuration graphique
+yuan-bridge --setup --token T --folder ~/Cours --notebook Cours   # sans interface
+yuan-bridge --once                   # synchroniser une fois
+yuan-bridge --run                    # service au premier plan
+yuan-bridge --status                 # état
+journalctl --user -u yuan-bridge -f  # journaux du service
 ```
 
-Le jeton est stocké dans `~/.config/siyuan-bridge/config.json` (permissions `600`).
+Le jeton est stocké dans `~/.config/yuan-bridge/config.json` (permissions `600`).
 
 ## Construire les paquets
 

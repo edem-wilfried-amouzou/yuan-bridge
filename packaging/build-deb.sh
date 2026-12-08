@@ -1,5 +1,5 @@
 #!/bin/sh
-# Construit dist/siyuan-obsidian-bridge_<version>_all.deb avec dpkg-deb (aucune dépendance Ruby).
+# Construit dist/yuan-bridge_<version>_all.deb avec dpkg-deb (aucune dépendance Ruby).
 set -eu
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 VERSION=${VERSION:-1.1.0}
@@ -9,7 +9,7 @@ sh "$ROOT/packaging/stage.sh" "$PKG"
 mkdir -p "$PKG/DEBIAN" "$ROOT/dist"
 SIZE=$(du -sk "$PKG/usr" | cut -f1)
 cat > "$PKG/DEBIAN/control" <<CONTROL
-Package: siyuan-obsidian-bridge
+Package: yuan-bridge
 Version: $VERSION
 Section: utils
 Priority: optional
@@ -24,4 +24,4 @@ Description: Passerelle de synchronisation locale entre un dossier Linux et SiYu
  suppressions grâce à inotify.
 CONTROL
 
-dpkg-deb --root-owner-group --build "$PKG" "$ROOT/dist/siyuan-obsidian-bridge_${VERSION}_all.deb"
+dpkg-deb --root-owner-group --build "$PKG" "$ROOT/dist/yuan-bridge_${VERSION}_all.deb"

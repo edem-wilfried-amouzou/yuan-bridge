@@ -1,4 +1,4 @@
-"""Point d'entrée en ligne de commande : siyuan-bridge --setup | --run | --once | --status."""
+"""Point d'entrée en ligne de commande : yuan-bridge --setup | --run | --once | --status."""
 from __future__ import annotations
 
 import argparse
@@ -18,7 +18,7 @@ from .gui import get_ui
 from .state import State
 
 log = logging.getLogger("siyuan_bridge")
-UNIT = "siyuan-bridge.service"
+UNIT = "yuan-bridge.service"
 NEW_NOTEBOOK = "➕ Créer un nouveau carnet"
 TITLE = "SiYuan Obsidian Bridge"
 
@@ -27,7 +27,7 @@ def launcher_command() -> List[str]:
     appimage = os.environ.get("APPIMAGE")
     if appimage:
         return [appimage]
-    exe = shutil.which("siyuan-bridge")
+    exe = shutil.which("yuan-bridge")
     return [exe] if exe else [sys.executable, "-m", "siyuan_bridge"]
 
 
@@ -136,7 +136,7 @@ def _cancel(ui) -> int:
 def _load_or_fail() -> Optional[Config]:
     cfg = Config.load()
     if not cfg or not cfg.is_complete():
-        print("Aucune configuration. Lancez d'abord : siyuan-bridge --setup", file=sys.stderr)
+        print("Aucune configuration. Lancez d'abord : yuan-bridge --setup", file=sys.stderr)
         return None
     return cfg
 
@@ -185,7 +185,7 @@ def do_run() -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        prog="siyuan-bridge",
+        prog="yuan-bridge",
         description="Lie un dossier local à un carnet SiYuan et le synchronise en temps réel.")
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--setup", action="store_true", help="configurer (fenêtre graphique)")

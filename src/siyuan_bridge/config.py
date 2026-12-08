@@ -1,4 +1,4 @@
-"""Configuration utilisateur (~/.config/siyuan-bridge/config.json)."""
+"""Configuration utilisateur (~/.config/yuan-bridge/config.json)."""
 from __future__ import annotations
 
 import json
@@ -12,7 +12,7 @@ DEFAULT_URL = "http://127.0.0.1:6806"
 
 def config_dir() -> Path:
     base = os.environ.get("XDG_CONFIG_HOME") or str(Path.home() / ".config")
-    return Path(base) / "siyuan-bridge"
+    return Path(base) / "yuan-bridge"
 
 
 @dataclass
