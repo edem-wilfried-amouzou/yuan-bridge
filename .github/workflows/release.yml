@@ -1,0 +1,43 @@
+name: Release
+
+# Construit .deb, .rpm et AppImage puis les attache à la release GitHub du tag.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag de la release (ex. v1.1.0)"
+        required: true
+        default: "v1.1.0"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Dépendances de construction
+        run: sudo apt-get update && sudo apt-get install -y rpm python3-pip
+
+      - name: Tests
+        run: |
+          python3 -m pip install --break-system-packages watchdog pytest
+          python3 -m pytest -q
+
+      - name: Construire les paquets
+        run: make deb rpm appimage
+
+      - name: Sommes de contrôle
+        run: cd dist && sha256sum * > SHA256SUMS
+
+      - name: Publier dans la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.inputs.tag || github.ref_name }}
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "yuan-bridge ${TAG#v}" --generate-notes
+          gh release upload "$TAG" dist/* --clobber
