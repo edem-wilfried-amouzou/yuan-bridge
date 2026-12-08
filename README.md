@@ -20,6 +20,14 @@ Fichiers ignorés : cachés (`.git`, `.obsidian`…), temporaires (`.tmp`, `.par
 
 ## Installation
 
+**Automatique (toutes distributions)** : détecte votre système, installe tout, puis lance la configuration.
+
+```
+curl -fsSL https://raw.githubusercontent.com/edem-wilfried-amouzou/yuan-bridge/main/install.sh | sh
+```
+
+Ou manuellement :
+
 | Distribution | Commande |
 | --- | --- |
 | Arch / Manjaro / EndeavourOS | `makepkg -si` dans `packaging/arch/` (ou AUR : `yay -S yuan-bridge`) |
